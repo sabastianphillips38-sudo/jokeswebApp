@@ -1,0 +1,74 @@
+﻿@model IEnumerable<WebApplication1.Models.Jokes>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <a asp-action="Create">Create New</a>
+    }
+    else
+    {
+        <a asp-area="Identity" asp-page="/Account/Login">Login to create</a>
+    }
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.JokeQuestion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.JokeAnswer)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Profile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Likes)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.JokeQuestion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.JokeAnswer)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Profile)
+        </td>
+        <td>
+            @{
+                var likesDict = ViewBag.Likes as IDictionary<int, int> ?? new Dictionary<int, int>();
+                var dislikesDict = ViewBag.Dislikes as IDictionary<int, int> ?? new Dictionary<int, int>();
+                var likeCount = likesDict.ContainsKey(item.id) ? likesDict[item.id] : 0;
+                var dislikeCount = dislikesDict.ContainsKey(item.id) ? dislikesDict[item.id] : 0;
+            }
+            <span>👍 @likeCount</span> &nbsp; <span>👎 @dislikeCount</span>
+        </td>
+        <td>
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+            }
+            else
+            {
+                <a asp-action="Details" asp-route-id="@item.id">Details</a>
+            }
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,3 @@
+﻿<h2>Profile Page</h2>
+<strong>Email: </strong>@ViewBag.Email</p>
+<p></p>strong>userId: </strong><@ViewBag.UserId</p>
